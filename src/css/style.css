@@ -1,0 +1,51 @@
+/* ajout d'une régle CSS ayant pour sélecteur .menu indiquant de trouvé les éléments de classe "menu" (class="menu") dans l'HTML et fixant les propriétés CSS :
+hauteur : 100% du parent
+largeur : 100% du parent
+pas de bord (épaisseur 0)
+ */
+.menu {
+  width: 100%;
+  height: 100%;
+  border: 0;
+/* paramétrage des transitions en 400ms y compris sur les propriétés à valeurs "discretes". 
+paramétrage de l'opacité à 0 (transparent). */  
+  transition: 400ms allow-discrete;
+  opacity: 0;
+}
+
+/*paramétrage de l'oppacité du menu overt à 1*/
+.menu:popover-open {
+  opacity: 1;
+}
+
+/* déclaration de @starting-style qui permet d'avoir une animation  */
+@starting-style {
+  .menu:popover-open {
+    opacity: 0;
+  }
+  /* déclaration d'une animation à la fermeture du bouton */
+  .menu:popover-open .burger--close {
+    transform: none;
+  }
+}
+.menu:popover-open .burger--close {
+  transform: rotate(90deg);
+  transition: 400ms;
+}
+/* Utilisation de html qui est la racine du document HTML. On veut qu'il ne puisse pas scroller quand le menu (.menu) est ouvert.
+On utilise :has() pour tester un élément enfant et on ajoute overflow: hidden qui à l'ouverture du menu empêche le scroll de la page en arrière.La page est donc figé tant que le menu est ouvert*/
+html:has(.menu:popover-open) {
+  overflow: hidden;
+}
+/* ajout de la propriété CSS cursor qui permet de changer l'apparence du curseur. Ici l'apparence change quand le curseur est pointer sur le logo du menu*/
+.burger {
+  cursor: pointer;
+}
+/* Utilisation de média query pour désactiver les transitions si l'utilisateur préfère ne pas en voir. Utilisation  de la virgule permet de regrouper deux sélecteurs pour la même règle CSS. */
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menu .burger--close {
+    transition: none;
+  }
+}
+
